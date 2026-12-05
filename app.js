@@ -20,8 +20,24 @@
   const sheet       = document.getElementById('sheet');
   const toastEl     = document.getElementById('toast');
 
+  /* ---------- 店舗の固定 ----------
+     URLに ?store=fujiidera / ?store=egano を付けると、その端末はその店舗専用になる。
+     店舗バッジからの切り替えができなくなるので、店舗ごとの端末に向く。
+     店舗を変えたいときは、パラメータなしのURLを開き直す。 */
+  const STORE_CODES = { fujiidera: '藤井寺店', egano: '恵我之荘店' };
+
   let store = localStorage.getItem('lotus_tc_store');
   if (!STORES.includes(store)) store = null;
+
+  let storeLocked = false;
+  (function () {
+    const q = new URLSearchParams(location.search).get('store');
+    if (!q) return;
+    const fixed = STORES.includes(q) ? q : STORE_CODES[q];
+    if (!STORES.includes(fixed)) return;
+    store = fixed;
+    storeLocked = true;
+  })();
 
   let records = {};
   let busy = false;
@@ -150,7 +166,15 @@
     b.addEventListener('click', () => applyStore(b.dataset.store));
   });
 
+  // 店舗固定のときは「変更」を出さない
+  if (storeLocked) {
+    storeBadge.classList.add('fixed');
+    const small = storeBadge.querySelector('small');
+    if (small) small.remove();
+  }
+
   storeBadge.addEventListener('click', () => {
+    if (storeLocked) return;
     mainScreen.classList.add('hidden');
     storeScreen.classList.remove('hidden');
   });
