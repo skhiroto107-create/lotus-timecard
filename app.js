@@ -1,5 +1,5 @@
 (function () {
-  const STAFF = ['れん', 'ひろと', 'よしき', 'まさ', 'あやか', 'いちご', 'はると', 'きらと', 'こうだい'];
+  const STAFF = ['れん', 'ひろと', 'よしき', 'まさ', 'あやか', 'いちご', 'はると', 'きらと', 'こうだい', 'みはや'];
   const STORES = ['藤井寺店', '恵我之荘店'];
 
   const storeScreen = document.getElementById('store-screen');
